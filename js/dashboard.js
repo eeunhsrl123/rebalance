@@ -12,7 +12,7 @@ export function renderDashboard(app, render) {
     <div class="page-heading"><h1>운동 기록</h1><p>이 브라우저에 저장된 운동과 증상 변화를 확인하세요.</p></div>
     <section class="panel"><h2>오늘 운동량</h2>
       <div class="gauge-label"><strong class="mono">${format(daily.minutes)}분</strong><span>${daily.minutes>=DAILY_GOAL_MIN?'목표 달성 ✓':`/ 목표 ${DAILY_GOAL_MIN}분+`}</span></div>
-      <div class="gauge" role="progressbar" aria-label="오늘 운동량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(daily.percent)}"><div style="width:${daily.percent}%"></div></div>
+      <div class="gauge" role="progressbar" aria-label="오늘 운동량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(daily.percent)}"><div></div></div>
       <p class="muted">위 수치는 앱에서 움직인 시간을 합산합니다. 임상 지침의 하루 ${DAILY_GOAL_MIN}분·${DAILY_FULL_MIN}분은 전문가가 처방한 시선 안정화 운동에 적용됩니다.</p>
     </section>
     <div class="stat-grid">
@@ -23,6 +23,7 @@ export function renderDashboard(app, render) {
     <section class="panel"><h2>최근 7일 운동량</h2><canvas id="weekly" role="img"></canvas></section>
     <section class="panel"><h2>모드별 난이도 추이</h2><div class="trend-list"></div></section>
     <section class="panel"><h2>최근 세션</h2><div class="history-list"></div><button type="button" class="quiet-danger" id="clear-history">기록 모두 지우기</button><p id="history-status" role="status"></p></section>`;
+  app.querySelector('.gauge > div').style.width = `${daily.percent}%`;
   const trendList=app.querySelector('.trend-list');
   for (const mode of MODES) {
     const levels=levelTrend(sessions,mode.id).slice(-12);

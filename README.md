@@ -54,3 +54,7 @@ npm test
 `js/app.js`는 라우팅과 안전 확인, `js/engine.js`는 운동 생명주기, `js/modes/`는 움직임과 캔버스 그리기를 담당합니다. 저장·통계·추천 로직은 별도 모듈에 있습니다. [아키텍처](docs/ARCHITECTURE.md)
 
 이 사이트는 의학적 진단·치료를 대체하지 않는 보조 운동 도구입니다. 증상이 심하거나 악화되면 전문의와 상담하세요. 임상 감수 예정입니다.
+
+## Cloudflare Workers
+
+저장소 루트를 정적 자산 디렉터리로 사용합니다. `.assetsignore`는 배포에 필요한 파일만 포함하고, `_headers`는 정적 응답에 CSP, HSTS와 브라우저 보안 헤더를 적용합니다. `wrangler.jsonc`로 배포하면 Worker가 HTTP 요청을 HTTPS로 리디렉션합니다. 로컬 개발 서버는 HTTP로 동작하며 HSTS를 제외한 같은 보안 헤더를 사용합니다.
